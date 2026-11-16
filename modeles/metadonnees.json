@@ -1,0 +1,110 @@
+{
+  "cible": "temps_s",
+  "colonnes": [
+    "annee",
+    "distance_m",
+    "nage",
+    "genre",
+    "relais",
+    "equipe"
+  ],
+  "variables": [
+    {
+      "type": "numerique",
+      "nom": "annee",
+      "libelle": "Année des Jeux",
+      "min": 1912,
+      "max": 2020
+    },
+    {
+      "type": "numerique",
+      "nom": "distance_m",
+      "libelle": "Distance totale (m)",
+      "min": 50,
+      "max": 1500
+    },
+    {
+      "type": "categorielle",
+      "nom": "nage",
+      "libelle": "Nage",
+      "valeurs": [
+        "4 nages (relais)",
+        "4 nages individuel",
+        "Brasse",
+        "Dos",
+        "Libre",
+        "Papillon"
+      ]
+    },
+    {
+      "type": "categorielle",
+      "nom": "genre",
+      "libelle": "Catégorie",
+      "valeurs": [
+        "Femmes",
+        "Hommes"
+      ]
+    },
+    {
+      "type": "categorielle",
+      "nom": "relais",
+      "libelle": "Relais",
+      "valeurs": [
+        "Non",
+        "Oui"
+      ]
+    },
+    {
+      "type": "categorielle",
+      "nom": "equipe",
+      "libelle": "Pays",
+      "valeurs": [
+        "ARG",
+        "AUS",
+        "AUT",
+        "BEL",
+        "BRA",
+        "CAN",
+        "CHN",
+        "DEN",
+        "ESP",
+        "EUN",
+        "FIN",
+        "FRA",
+        "FRG",
+        "GBR",
+        "GDR",
+        "GER",
+        "HUN",
+        "ITA",
+        "JPN",
+        "MEX",
+        "NED",
+        "NZL",
+        "POL",
+        "ROC",
+        "ROU",
+        "RSA",
+        "RUS",
+        "SUI",
+        "SWE",
+        "TCH",
+        "UKR",
+        "URS",
+        "USA",
+        "YUG",
+        "ZIM",
+        "Autre"
+      ]
+    }
+  ],
+  "metriques": {
+    "rmse": 6.132132202285633,
+    "r2": 0.9992653648951109,
+    "rmse_reference": 226.26631351576205,
+    "r2_reference": -0.00020371025307275303,
+    "rmse_regression_lineaire": 29.5324525043984,
+    "nb_lignes_entrainement": 3384,
+    "nb_lignes_test": 846
+  }
+}
