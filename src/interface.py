@@ -1,3 +1,4 @@
+"""Interface graphique Tkinter : elle appelle la logique, elle ne la contient pas."""
 from __future__ import annotations
 
 import tkinter as tk
@@ -47,8 +48,8 @@ class Application(tk.Tk):
         self._champs: dict[str, tk.Variable] = {}
 
         self.title("Natation olympique : prédiction du temps d'une course")
-        self.geometry("1120x740")
-        self.minsize(1000, 700)
+        self.geometry("1120x820")
+        self.minsize(1000, 800)
         self.configure(bg=BRUME)
 
 
@@ -84,7 +85,7 @@ class Application(tk.Tk):
         s.configure("Titre.Lateral.TLabel", font=self._polices["titre"])
         s.configure("Aide.Lateral.TLabel", foreground=TEXTE_PALE, font=petit)
 
-        s.configure("TEntry", fieldbackground=BLANC, foreground=MARINE, insertcolor=MARINE, ordercolor=MARINE_CLAIR, lightcolor=MARINE_CLAIR, darkcolor=MARINE_CLAIR, padding=5)
+        s.configure("TEntry", fieldbackground=BLANC, foreground=MARINE, insertcolor=MARINE, bordercolor=MARINE_CLAIR, lightcolor=MARINE_CLAIR, darkcolor=MARINE_CLAIR, padding=5)
         s.map("TEntry", bordercolor=[("focus", AQUA)], lightcolor=[("focus", AQUA)], darkcolor=[("focus", AQUA)])
         
         s.configure("TCombobox", fieldbackground=BLANC, background=BLANC, foreground=MARINE, arrowcolor=MARINE, bordercolor=MARINE_CLAIR, lightcolor=MARINE_CLAIR,darkcolor=MARINE_CLAIR, padding=5)
@@ -230,8 +231,6 @@ class Application(tk.Tk):
 
         titre = (f"{valeurs['distance_m']:g} m {valeurs['nage'].lower()}, "f"{valeurs['genre'].lower()}" + (", relais" if valeurs["relais"] == "Oui" else ""))
        
-        if len(epreuve) == 0:
-            titre += "\n(épreuve jamais disputée : prédiction peu fiable)"
 
         dessiner_prediction(self._figure, epreuve, valeurs["annee"], temps, titre)
 
