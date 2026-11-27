@@ -1,4 +1,3 @@
-"""Interface graphique Tkinter : elle appelle la logique, elle ne la contient pas."""
 from __future__ import annotations
 
 import tkinter as tk
@@ -34,7 +33,7 @@ ERREUR = "#FF8F85"
 class Application(tk.Tk):
 
     """Fenêtre principale : 
-    Contient le modèle (et ses variables), le jeu de données (pour le graphique) et l'historique.
+    Contient le modèle, le jeu de données et l'historique.
     """
 
     def __init__(self, modele: ModeleNatation, jeu: JeuDeDonnees, historique: Historique) -> None:
@@ -67,14 +66,14 @@ class Application(tk.Tk):
 
     def _choisir_police(self, *candidats: str) -> str:
 
-        """Première police disponible parmi les candidates."""
+        """Première police disponible parmi les différentes options"""
 
         disponibles = set(tkfont.families(self))
         return next((c for c in candidats if c in disponibles), "TkDefaultFont")
 
     def _appliquer_styles(self) -> None:
 
-        """Définit les styles ttk (thème clam, entièrement recoloré)."""
+        """Définit les styles ttk """
 
         s = ttk.Style(self)
         s.theme_use("clam")
@@ -123,9 +122,9 @@ class Application(tk.Tk):
         self._ligne_eau.delete("all")
         couleurs = (AQUA, BLANC, OR, BLANC)
         pas = 28
+
         for i, x in enumerate(range(0, evenement.width + pas, pas)):
-            self._ligne_eau.create_rectangle(x, 3, x + pas - 6, 11, fill=couleurs[i % 4],
-                                             outline="")
+            self._ligne_eau.create_rectangle(x, 3, x + pas - 6, 11, fill=couleurs[i % 4], outline="")
 
 
 
@@ -230,7 +229,6 @@ class Application(tk.Tk):
         epreuve = self._jeu.epreuve(valeurs["distance_m"], valeurs["nage"], valeurs["genre"], valeurs["relais"])
 
         titre = (f"{valeurs['distance_m']:g} m {valeurs['nage'].lower()}, "f"{valeurs['genre'].lower()}" + (", relais" if valeurs["relais"] == "Oui" else ""))
-       
 
         dessiner_prediction(self._figure, epreuve, valeurs["annee"], temps, titre)
 

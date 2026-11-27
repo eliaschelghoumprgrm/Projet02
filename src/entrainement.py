@@ -1,4 +1,3 @@
-"""Chaîne complète : données -> modèle entraîné, évalué et sauvegardé."""
 from __future__ import annotations
 
 import os
@@ -15,21 +14,17 @@ from modele import ModeleNatation, rmse
 
 DOSSIER_MODELES = os.path.join(RACINE, "modeles")
 DOSSIER_FIGURES = os.path.join(RACINE, "figures")
+
 GRAINE = 42
 
 
 def rmse_regression_lineaire(X_train, y_train, X_test, y_test) -> float:
 
-    """Second modèle, pour comparer : régression linéaire (RMSE sur le test)."""
+    """Second modèle: sert de point de comparaison à la random forest. 
+       Return le modèle linéaire 
+    """
 
-    pipeline = Pipeline([
-        ("preparation", ColumnTransformer([
-            ("categories", OneHotEncoder(handle_unknown="ignore"), COLONNES_CATEGORIELLES),
-            ("nombres", "passthrough", COLONNES_NUMERIQUES),
-        ])),
-        ("lineaire", LinearRegression()),
-    ])
-    
+    pipeline = Pipeline([("preparation", ColumnTransformer([("categories", OneHotEncoder(handle_unknown="ignore"), COLONNES_CATEGORIELLES),("nombres", "passthrough", COLONNES_NUMERIQUES),])),("lineaire", LinearRegression()),])
     pipeline.fit(X_train, y_train)
 
     return rmse(y_test, pipeline.predict(X_test))
@@ -37,7 +32,9 @@ def rmse_regression_lineaire(X_train, y_train, X_test, y_test) -> float:
 
 def entrainer_et_sauvegarder(jeu: JeuDeDonnees, dossier_modeles: str = DOSSIER_MODELES, dossier_figures: str = DOSSIER_FIGURES) -> ModeleNatation:
    
-    """Sépare les données, entraîne, évalue, sauvegarde le modèle et les graphiques."""
+    """Sépare les données, entraîne, évalue, sauvegarde le modèle et les graphiques.
+        Return le modèle
+    """
 
     os.makedirs(dossier_figures, exist_ok=True)
     figure_exploration(jeu.donnees).savefig(os.path.join(dossier_figures, "exploration.png"), dpi=120)
