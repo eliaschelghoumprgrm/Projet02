@@ -48,7 +48,7 @@ def main() -> None:
 
     if arguments.sans_interface:
         return
-    from interface import Application   # importé ici : les tests et la CI n'ont pas besoin de Tkinter
+    from interface import Application  
     Application(modele, jeu, Historique(CHEMIN_HISTORIQUE, modele.colonnes)).mainloop()
 
 
