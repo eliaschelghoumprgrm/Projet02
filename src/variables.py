@@ -1,3 +1,8 @@
+"""Variables d'entrée du modèle : chacune sait valider la saisie de l'utilisateur.
+
+Héritage et polymorphisme : Variable (abstraite) -> VariableNumerique et
+VariableCategorielle, qui redéfinissent toutes les deux valider().
+"""
 
 from __future__ import annotations
 

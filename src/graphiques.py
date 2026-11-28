@@ -1,3 +1,4 @@
+"""Graphiques Matplotlib du projet (renvoient une Figure, sans l'afficher)."""
 from __future__ import annotations
 
 import numpy as np

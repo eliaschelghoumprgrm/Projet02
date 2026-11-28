@@ -1,3 +1,8 @@
+"""Point d'entrée.
+
+    python src/main.py              lance l'application (entraîne le modèle s'il manque)
+    python src/main.py --entrainer  ré-entraîne le modèle puis lance l'application
+"""
 from __future__ import annotations
 
 import argparse

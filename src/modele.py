@@ -1,3 +1,4 @@
+"""Modèle de prédiction du temps d'une course : entraînement, évaluation, sauvegarde."""
 from __future__ import annotations
 
 import functools
@@ -63,6 +64,7 @@ class ModeleNatation:
 
     def __init__(self, variables: list[Variable], nb_arbres: int = 100) -> None:
         
+        """Reçoit les variables d'entrée et le nombre d'arbres de la forêt."""
         self._variables = list(variables)
         self._nb_arbres = nb_arbres
         self._pipeline: Pipeline | None = None
@@ -234,5 +236,6 @@ class ModeleNatation:
 
 
     def __repr__(self) -> str:
+        """Représentation pour le débogage."""
         etat = "entraîné" if self.est_entraine else "non entraîné"
         return f"ModeleNatation({len(self._variables)} variables, {etat})"

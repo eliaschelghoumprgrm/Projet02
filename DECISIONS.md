@@ -1,8 +1,11 @@
-| Type de décision | Décision retenue | Options | Motivation | Date de validation |
-|---|---|---|---|---|
-| Domaine | Sport | - Sport<br>- Économie | - Sujet concret, facile à expliquer à un utilisateur<br>- Données objectives, sans enjeu sensible (pas d'avertissement obligatoire, contrairement à la finance)<br>- Cible mesurable (un temps) | 6 novembre |
-| Jeu de données | Jeux olympiques de natation de 1912 à 2020 | - Jeux olympiques de natation de 1912 à 2020<br>- Dataset sur le tennis<br>- Prix des vélos loués en Corée du Sud<br>- Prix des maisons aux US<br>- Salaire en Data Science | - Assez de lignes pour l'entraînement + benchmarking<br>- Colonnes pertinentes<br>- Certaines données sont assez récentes, donc ça peut être pertinent pour l'utilisateur | 6 novembre |
-| Cible et métrique | | | | 6 novembre |
-| Modèle | Random Forest | - Random Forest<br>- Régression linéaire | - La progression diffère selon l'épreuve, la vitesse ne varie pas linéairement avec la distance et les temps plafonnent depuis 2008<br>- La forêt n'extrapole pas (années limitées à 1912-2020) | 6 novembre |
-| Technologie d'interface | | | | 6 novembre |
-| Autre | | | | 6 novembre |
+# Fiche de décisions
+
+| Choix | Options envisagées | Choix retenu et justification | Validé par l'auxiliaire (date) |
+|---|---|---|---|
+| Domaine | Sport ; économie | **Sport (natation olympique).** Sujet concret, facile à expliquer à un utilisateur (« quel temps pour cette course ? »). Données objectives, sans enjeu sensible (pas d'avertissement obligatoire, contrairement à la finance). Cible mesurable : un temps. | 6 novembre |
+| Jeu de données | Olympic Swimming 1912-2020 ; un jeu sur le tennis ; Seoul Bike Sharing (vélos loués en Corée du Sud) ; USA House Prices ; Data Science Salaries ; ventes de véhicules électriques | **Olympic Swimming 1912-2020** (Kaggle, licence CC0). 4 359 lignes, colonnes numériques et catégorielles, données réelles. Rejetés : USA House Prices (la description parlait de Sydney et Melbourne alors que les données venaient de Seattle : provenance floue) ; ventes de véhicules électriques (plusieurs variables dans une même colonne `value`, contraire au critère « une colonne par variable »). | 6 novembre |
+| Colonnes retirées | Garder toutes les colonnes | `Athlete` (noms : données personnelles), `Rank` (connu seulement après la course), `Location` (redondante avec l'année). | 6 novembre |
+| Cible et métrique | Classification du rang ; régression du temps. Métriques : MAE, RMSE, R² | **Régression du temps en secondes.** Le rang dépend des autres nageurs, le temps est une mesure objective. **RMSE** : erreur en secondes, compréhensible par tous ; **R²** en complément. Référence : prédire la moyenne des temps d'entraînement. | 6 novembre |
+| Modèle | Random Forest ; régression linéaire | **Random Forest.** La progression diffère selon l'épreuve, la vitesse ne varie pas linéairement avec la distance et les temps plafonnent depuis 2008. Résultat : RMSE de 6,1 s contre 29,5 s pour la régression linéaire et 226 s pour la référence. La forêt n'extrapole pas : les années sont limitées à 1912-2020. | 6 novembre |
+| Technologie d'interface | Tkinter ; Streamlit ; Gradio | **Tkinter.** Inclus avec Python, fonctionne en local, se prête bien à la POO (classe `Application`) et permet d'intégrer un graphique Matplotlib. Streamlit relance tout le script à chaque clic, ce qui rend les classes moins naturelles. | 6 novembre |
+| Années permises | Permettre 2024-2032 | **Limitées à 1912-2020** : une forêt aléatoire ne prolonge pas une tendance, une prédiction pour 2028 serait trompeuse. | 6 novembre |

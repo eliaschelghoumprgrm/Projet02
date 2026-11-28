@@ -1,3 +1,4 @@
+"""Chaîne complète : données -> modèle entraîné, évalué et sauvegardé."""
 from __future__ import annotations
 
 import os

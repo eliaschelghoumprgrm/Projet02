@@ -1,3 +1,4 @@
+"""Interface graphique Tkinter : elle appelle la logique, elle ne la contient pas."""
 from __future__ import annotations
 
 import tkinter as tk

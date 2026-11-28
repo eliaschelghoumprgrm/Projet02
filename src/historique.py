@@ -1,3 +1,4 @@
+"""Historique des prédictions, enregistré dans un fichier CSV."""
 from __future__ import annotations
 
 import csv
